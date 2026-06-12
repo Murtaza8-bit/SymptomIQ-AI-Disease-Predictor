@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SymptomIQ — AI Disease Predictor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+  
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+ 
+<div class="hero">
+  <div class="hero-circles">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-logo">🏥</div>
+    <div class="hero-text">
+      <h1>Symptom<span>IQ</span></h1>
+      <p>AI-Powered Disease Prediction System</p>
+      <div class="hero-badges">
+        <span class="badge">🤖 Naive Bayes</span>
+        <span class="badge">🌳 Decision Tree</span>
+        <span class="badge">📍 kNN</span>
+        <span class="badge">41 Diseases · 131 Symptoms</span>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<div class="steps-bar">
+  <div class="steps-inner">
+    <div class="step-tab active" id="tab1">
+      <div class="step-num">1</div> Your Info
+    </div>
+    <div class="step-tab" id="tab2">
+      <div class="step-num">2</div> Symptoms
+    </div>
+    <div class="step-tab" id="tab3">
+      <div class="step-num">3</div> Results
+    </div>
+  </div>
+</div>
+ 
+<div class="main">
+ 
+  <div class="page active" id="page1">
+    <div class="card">
+      <div class="card-title">👤 Tell us about yourself</div>
+      <div class="card-sub">We'll personalize your experience based on your details</div>
+      <div class="field-group">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" id="user-name" placeholder="e.g. Ahmed Khan"/>
+        </div>
+        <div class="field">
+          <label>Age</label>
+          <input type="number" id="user-age" placeholder="e.g. 22" min="1" max="120"/>
+        </div>
+        <div class="field">
+          <label>Gender</label>
+          <select id="user-gender">
+            <option value="">Select gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>How long have you had symptoms?</label>
+          <select id="user-duration">
+            <option value="">Select duration</option>
+            <option>Less than 1 day</option>
+            <option>1–3 days</option>
+            <option>4–7 days</option>
+            <option>More than a week</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="goToPage2()">Continue to Symptoms →</button>
+    </div>
+  </div>
+ 
+  <div class="page" id="page2">
+    <div class="card">
+      <div class="card-title">🔍 Select Your Symptoms</div>
+      <div class="card-sub">Search and select up to <strong>10 symptoms</strong> you are currently experiencing.</div>
+ 
+      <div class="symptom-limit">
+        <span class="limit-text">Selected symptoms</span>
+        <span class="limit-count" id="count-display">0 / 10</span>
+      </div>
+ 
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search" placeholder="Type to search e.g. headache, fever, fatigue..." autocomplete="off"/>
+        <div id="suggestions"></div>
+      </div>
+      <div id="selected-symptoms"></div>
+    </div>
+    <button class="btn-primary" onclick="predict()" id="predict-btn">
+      🧠 Analyse & Predict Disease
+    </button>
+  </div>
+ 
+  <div class="page" id="page3">
+    <button class="btn-back" onclick="goToPage2()">← Back to Symptoms</button>
+ 
+    <div class="user-info-bar" id="user-info-bar"></div>
+ 
+    <div class="result-hero" id="result-hero">
+      <div class="result-hero-inner">
+        <div class="result-greeting" id="result-greeting"></div>
+        <div class="result-disease" id="result-disease"></div>
+        <div class="result-sub">Based on combined prediction from 3 AI models</div>
+      </div>
+    </div>
+ 
+    <div class="models-section">
+      <div class="models-grid" id="models-grid"></div>
+    </div>
+ 
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-title">📋 About this Disease</div>
+        <p id="desc-text"></p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">🛡️ Precautions</div>
+        <ul class="prec-list" id="prec-list"></ul>
+      </div>
+    </div>
+
+    <div class="print-action-wrapper">
+      <button class="btn-print-red" onclick="printReport()">🖨️ Print Result</button>
+    </div>
+  </div>
+ 
+</div>
+
+<script>
+  var allSymptoms = JSON.parse('{{ symptoms | tojson | safe }}');
+</script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
